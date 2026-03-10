@@ -1,5 +1,6 @@
 \usepackage{letltxmacro}
 \usepackage{ifthen}
+\RequirePackage{refcount}
 
 \newif\ifmy@colalign
 \my@colalignfalse
@@ -75,9 +76,9 @@
         \@ifundefined{r@my@maxcolheight}{%
             \my@columnextraspace=0pt\relax
         }{%
-            \expandafter\my@maxcolheight\ref{my@maxcolheight}
-            \expandafter\my@colheight\ref{my@colheight\alph{my@column}}
-            \setcounter{my@block}{\ref{my@numblocks\alph{my@column}}}
+            \expandafter\my@maxcolheight\getrefnumber{my@maxcolheight}
+            \expandafter\my@colheight\getrefnumber{my@colheight\alph{my@column}}
+            \setcounter{my@block}{\getrefnumber{my@numblocks\alph{my@column}}}
             \my@columnextraspace\my@maxcolheight
             \advance\my@columnextraspace-\my@colheight
             \divide\my@columnextraspace by \value{my@block}
